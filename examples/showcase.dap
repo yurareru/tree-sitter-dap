@@ -1,0 +1,58 @@
+{{ header comment }}
+program Edge
+kamus
+    const PI : real = 3.14
+    constant MAX <- 10
+    type Node : <
+        info : integer,
+        next : pointer to Node
+    >
+    type Addr : pointer to Node
+    type Point <
+        x : real
+        y : real
+    >
+    arr : array [1..MAX] of integer
+    a, b : integer
+    flag : boolean
+    function sq(x : integer) -> x * x
+    function cube(in x : integer) -> integer
+        kamus
+            r : integer
+        algoritma
+            r ← x * x * x
+            return r
+    endfunction
+    procedure swap(in/out p, q : integer)
+        { swap }
+        tmp <- p; p <- q; q <- tmp
+    endprocedure
+algoritma
+    a <- 1 // trailing
+    /* block
+       comment */
+    for i <- 10 downto 1 step 2 do output i
+    while a < 10 do
+        a <- a + 1
+    endwhile
+    repeat a <- a - 1 until a <= 0
+    depend on a
+        1: output "one"
+        2: output "x"
+        default:
+            output "other"
+            break
+    enddependon
+    if a == 1
+    then output "a"
+    elif a == 2 then
+        output "b"
+    else
+        output "c"
+    endif
+    P->next->info <- arr[2] mod 3 div 1
+    flag <- not (a > 1) and true or false
+    x <- *P + &a + -1 + 2 ** 3
+    L.first <- nil
+    output(len([1, 2, 3]), 'c', "esc\"aped")
+endprogram

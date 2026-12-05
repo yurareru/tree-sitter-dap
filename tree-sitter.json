@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dap",
+      "camelcase": "Dap",
+      "title": "DAP",
+      "scope": "source.dap",
+      "file-types": ["dap"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^dap$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "DAP pseudocode grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/yurareru/tree-sitter-dap"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}

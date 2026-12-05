@@ -1,0 +1,226 @@
+================================================================================
+Program with dictionary
+================================================================================
+
+program Hello
+kamus
+    n, i : integer
+algoritma
+    n <- 1
+    for i <- 1 to 10 do
+        n <- n * i
+    endfor
+    print n
+endprogram
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (program
+    (identifier)
+    (dictionary
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (primitive_type)))
+    (assignment
+      (identifier)
+      (number))
+    (for_statement
+      (identifier)
+      (number)
+      (number)
+      (block
+        (assignment
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier)))))
+    (command_call
+      (builtin)
+      (arguments
+        (identifier)))))
+
+================================================================================
+One-line if and else-if chain sharing one endif
+================================================================================
+
+program T
+algoritma
+    if x > 1 then output(x)
+    if b > max then
+        max <- b
+    else if b < min then
+        min <- b
+    endif
+endprogram
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (program
+    (identifier)
+    (algorithm)
+    (if_statement
+      (binary_expression
+        (identifier)
+        (number))
+      (expression_statement
+        (call_expression
+          (builtin)
+          (argument_list
+            (identifier)))))
+    (if_statement
+      (binary_expression
+        (identifier)
+        (identifier))
+      (block
+        (assignment
+          (identifier)
+          (identifier)))
+      (elif_clause
+        (binary_expression
+          (identifier)
+          (identifier))
+        (block
+          (assignment
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Functions, procedures and pointers
+================================================================================
+
+program P
+kamus
+    type Node : <
+        info : integer,
+        next : pointer to Node
+    >
+    function sq(x : integer) -> x * x
+    function f(in x : integer) -> integer
+        return x
+    endfunction
+    procedure alokasi(out P : Node, in X : integer)
+        allocate(P)
+        P->info <- X
+    endprocedure
+algoritma
+    output sq(2), f(3)
+endprogram
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (program
+    (identifier)
+    (dictionary
+      (type_declaration
+        (identifier)
+        (struct_type
+          (field_declaration
+            (identifier)
+            (primitive_type))
+          (field_declaration
+            (identifier)
+            (pointer_type
+              (identifier)))))
+      (function_definition
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (primitive_type)))
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (function_definition
+        (identifier)
+        (parameters
+          (parameter
+            (parameter_mode)
+            (identifier)
+            (primitive_type)))
+        (primitive_type)
+        (block
+          (return_statement
+            (identifier))))
+      (function_definition
+        (identifier)
+        (parameters
+          (parameter
+            (parameter_mode)
+            (identifier)
+            (identifier))
+          (parameter
+            (parameter_mode)
+            (identifier)
+            (primitive_type)))
+        (block
+          (expression_statement
+            (call_expression
+              (builtin)
+              (argument_list
+                (identifier))))
+          (assignment
+            (pointer_member_expression
+              (identifier)
+              (field_identifier))
+            (identifier)))))
+    (command_call
+      (builtin)
+      (arguments
+        (call_expression
+          (identifier)
+          (argument_list
+            (number)))
+        (call_expression
+          (identifier)
+          (argument_list
+            (number)))))))
+
+================================================================================
+Depend on and repeat
+================================================================================
+
+program D
+algoritma
+    depend on x
+        1: output "one"
+        default:
+            output "other"
+    enddependon
+    repeat
+        x <- x - 1
+    until x <= 0
+endprogram
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (program
+    (identifier)
+    (algorithm)
+    (depend_statement
+      (identifier)
+      (depend_case
+        (number)
+        (command_call
+          (builtin)
+          (arguments
+            (string))))
+      (depend_case)
+      (command_call
+        (builtin)
+        (arguments
+          (string))))
+    (repeat_statement
+      (block
+        (assignment
+          (identifier)
+          (binary_expression
+            (identifier)
+            (number))))
+      (binary_expression
+        (identifier)
+        (number)))))
